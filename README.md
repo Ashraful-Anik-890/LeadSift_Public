@@ -24,7 +24,7 @@
 
 ## Overview
 
-**LeadSift** turns high-volume Craigslist & property inquiry emails from multiple source inboxes into verified, screenshot-backed, deduplicated leads in **Google Sheets** — managed from a single-binary **FastAPI control dashboard** backed by **SQLite WAL**.
+**LeadSift** turns high-volume Lebeled emails from multiple source inboxes into verified, screenshot-backed, deduplicated leads in **Google Sheets** — managed from a single-binary **FastAPI control dashboard** backed by **SQLite WAL**.
 
 Built for continuous 24/7 VPS operation, the platform ingests raw forwarded leads, extracts NANP phone numbers and contact emails, captures full-page listing screenshots in Google Drive (with instant zero-browser inheritance for duplicate listings and replies), follows up on contactless inquiries via Phase 3, and enforces automated retention across Gmail, Drive, Sheets, and SQLite.
 
@@ -166,7 +166,7 @@ flowchart LR
 
 ## Phase 3 — Contactless-Lead Recovery
 
-About **55–61%** of incoming property inquiries arrive without a phone number or email in the message body. **Phase 3** closes that loop automatically so answered inquiries flow straight back into `leads.db` and `Sheet1` tagged `Replies`:
+About **55–61%** of incoming inquiries arrive without a phone number or email in the message body. **Phase 3** closes that loop automatically so answered inquiries flow straight back into `leads.db` and `Sheet1` tagged `Replies`:
 
 - **Isolated 2-VPS Link (`VPS-A` ↔ `VPS-B`):**
   - **VPS-A** exposes three fail-closed bearer-token routes under `/api/link/v1`: `/health`, `/cm` (keyset-paged contactless feed with offset-qualified timestamps), and `/answers` (hydrates parent metadata, extracts canonical phone/email, and upserts idempotently via `message_id = "p3:" + rm_message_id`).
